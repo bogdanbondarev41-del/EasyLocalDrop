@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>LocalDrop — передача на ПК</title>
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/app-icon-128.png">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="LocalDrop">
+        <img class="brand-mark" src="/assets/app-icon-128.png" width="32" height="32" alt="">
+        <span class="brand-name">LocalDrop</span>
+      </a>
+      <div class="presence" id="presence" data-state="connecting" role="status" aria-live="polite">
+        <span class="presence-dot" aria-hidden="true"></span>
+        <span id="presenceText">Подключаюсь…</span>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <section class="browser-hint" id="browserHint" hidden aria-label="Открыть в Chrome">
+        <div class="browser-hint-copy">
+          <strong>Открыто во встроенном браузере Vivo</strong>
+          <span>LocalDrop может работать в Chrome — доступ перенесётся автоматически.</span>
+        </div>
+        <button class="btn btn-primary btn-small" id="openChromeBtn" type="button">Открыть в Chrome</button>
+        <a class="browser-hint-fallback" id="openChromeFallback" href="#" hidden>Chrome не открылся? Нажмите сюда</a>
+      </section>
+
+      <section class="send-section" aria-labelledby="sendTitle">
+        <div class="section-head">
+          <h2 id="sendTitle">Отправить на ПК</h2>
+          <span class="section-meta" id="pcName"></span>
+        </div>
+
+        <div class="send-card">
+          <div class="tabs" role="tablist" aria-label="Что отправить">
+            <button class="tab" type="button" id="tabFiles" role="tab" aria-selected="true" aria-controls="panelFiles">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-file"></use></svg>
+              Файлы
+            </button>
+            <button class="tab" type="button" id="tabText" role="tab" aria-selected="false" aria-controls="panelText" tabindex="-1">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-file-text"></use></svg>
+              Текст
+            </button>
+          </div>
+
+          <div class="tab-panel" id="panelFiles" role="tabpanel" aria-labelledby="tabFiles">
+            <button class="file-drop" id="chooseFiles" type="button">
+              <span class="file-drop-icon" aria-hidden="true">
+                <svg class="icon" width="22" height="22"><use href="/assets/icons.svg#i-upload"></use></svg>
+              </span>
+              <span class="file-drop-copy">
+                <span class="file-drop-title">Выберите файлы</span>
+                <span class="file-drop-sub">Любые типы. Можно несколько сразу.</span>
+              </span>
+            </button>
+            <input id="fileInput" type="file" multiple hidden>
+          </div>
+
+          <div class="tab-panel" id="panelText" role="tabpanel" aria-labelledby="tabText" hidden>
+            <div class="text-composer">
+              <div class="large-text-card" id="largeTextCard" hidden>
+                <span class="large-text-icon" aria-hidden="true">
+                  <svg class="icon" width="20" height="20"><use href="/assets/icons.svg#i-file-text"></use></svg>
+                </span>
+                <span class="large-text-info">
+                  <span class="large-text-name" id="largeTextName">Большой текст</span>
+                  <span class="large-text-meta" id="largeTextMeta"></span>
+                </span>
+                <button class="icon-btn" type="button" id="clearLargeText" aria-label="Убрать большой текст">
+                  <svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-x"></use></svg>
+                </button>
+              </div>
+              <textarea class="text-input" id="textInput" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Вставьте текст, код или лог…" aria-label="Текст для отправки на ПК"></textarea>
+              <div class="composer-foot">
+                <span class="char-count" id="textCount">0 символов</span>
+                <div class="composer-actions">
+                  <button class="btn btn-ghost btn-small" id="chooseTextFile" type="button">Из .txt</button>
+                  <button class="btn btn-primary btn-small" id="sendTextBtn" type="button" disabled>
+                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-send"></use></svg>
+                    Отправить
+                  </button>
+                </div>
+              </div>
+              <input id="textFileInput" type="file" accept=".txt,text/plain,.md,.log,.json,.csv,.xml,.yaml,.yml" hidden>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="transfers-section" id="transfersSection" aria-labelledby="transfersTitle" hidden>
+        <div class="section-head">
+          <h2 id="transfersTitle">Передачи</h2>
+          <span class="section-meta" id="transferCount"></span>
+        </div>
+        <div class="transfer-list" id="transferList"></div>
+      </section>
+
+      <section class="incoming-section" id="incomingSection" aria-labelledby="incomingTitle">
+        <div class="section-head">
+          <h2 id="incomingTitle">С ПК</h2>
+          <span class="section-meta" id="incomingCount"></span>
+        </div>
+        <div class="item-list" id="incomingList">
+          <p class="loading-note">Загружаю…</p>
+        </div>
+      </section>
+
+      <section class="sent-section" id="sentSection" aria-labelledby="sentTitle" hidden>
+        <div class="section-head">
+          <h2 id="sentTitle">Отправлено на ПК</h2>
+          <span class="section-meta" id="sentCount"></span>
+        </div>
+        <div class="plain-list" id="sentList"></div>
+      </section>
+
+      <p class="page-note">
+        <svg class="icon" width="14" height="14" aria-hidden="true"><use href="/assets/icons.svg#i-lock"></use></svg>
+        <span>Всё идёт напрямую по вашей локальной сети. Интернет и аккаунты не нужны.</span>
+      </p>
+    </main>
+  </div>
+
+  <div class="sheet-layer" id="textSheet" hidden>
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetMeta">
+      <header class="sheet-head">
+        <div class="sheet-titles">
+          <h2 id="sheetTitle">Текст</h2>
+          <p id="sheetMeta"></p>
+        </div>
+        <button class="icon-btn" type="button" id="sheetClose" aria-label="Закрыть текст">
+          <svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#i-x"></use></svg>
+        </button>
+      </header>
+      <p class="sheet-note" id="sheetNote" hidden></p>
+      <div class="sheet-body" id="sheetBody" tabindex="0">
+        <pre id="sheetPreview"></pre>
+      </div>
+      <footer class="sheet-actions">
+        <button class="btn btn-primary" id="copyTextBtn" type="button" disabled>
+          <svg class="icon" width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#i-copy"></use></svg>
+          <span id="copyTextLabel">Скопировать весь текст</span>
+        </button>
+        <a class="btn btn-secondary" id="downloadTextLink" href="#" download>
+          <svg class="icon" width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#i-download"></use></svg>
+          Скачать TXT
+        </a>
+      </footer>
+    </section>
+  </div>
+
+  <div class="blocking" id="revoked" hidden>
+    <div class="blocking-card">
+      <span class="blocking-icon" aria-hidden="true">
+        <svg class="icon" width="28" height="28"><use href="/assets/icons.svg#i-lock"></use></svg>
+      </span>
+      <h1>Доступ закрыт</h1>
+      <p>Это устройство отключили на компьютере. Наведите камеру на новый QR-код в окне LocalDrop.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="blocking"><div class="blocking-card"><h1>Нужен JavaScript</h1><p>Включите JavaScript в браузере, чтобы отправлять файлы и текст через LocalDrop.</p></div></div>
+  </noscript>
+</body>
+</html>

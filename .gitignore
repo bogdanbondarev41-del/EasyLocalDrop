@@ -1,0 +1,36 @@
+# --- Local / private ---
+.test-run/
+HANDOFF.md
+*.log
+
+# --- .NET / WPF ---
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.nupkg
+publish/
+
+# --- Release artifacts (attached to GitHub Releases, not committed) ---
+dist/
+*.exe
+*.apk
+*.aab
+
+# --- Android / Gradle ---
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+*.keystore
+*.jks
+
+# --- Local E2E harness (Playwright, machine-specific) ---
+tests/ui/
+
+# --- Python ---
+__pycache__/
+*.pyc

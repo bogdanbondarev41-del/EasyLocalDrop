@@ -1,0 +1,25 @@
+name: Идея
+description: Чего не хватает или что можно улучшить
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Задача
+      description: Что вы пытаетесь сделать и что мешает?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как могло бы выглядеть решение
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Где это нужно?
+      options:
+        - Оба приложения
+        - ПК (Windows)
+        - Android
+        - Веб-клиент

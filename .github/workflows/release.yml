@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Publish Windows EXE
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Core API tests
+        run: dotnet run --project tests/LocalDrop.Tests/LocalDrop.Tests.csproj -c Release
+
+      - name: Publish single-file EXE
+        shell: pwsh
+        run: |
+          dotnet publish src/LocalDrop.App/LocalDrop.App.csproj -c Release -r win-x64 `
+            --self-contained true -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none -p:DebugSymbols=false `
+            -o publish/windows
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyLocalDrop-windows
+          path: publish/windows/LocalDrop.exe
+          if-no-files-found: error
+
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        working-directory: android
+        run: chmod +x gradlew
+
+      - name: Tests and release APK
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest :app:assembleRelease --no-daemon
+
+      - name: Rename APK with its version
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' android/app/build.gradle.kts)
+          cp android/app/build/outputs/apk/release/app-release.apk "EasyLocalDrop-${VERSION}.apk"
+          echo "APK_VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyLocalDrop-android
+          path: EasyLocalDrop-*.apk
+          if-no-files-found: error
+
+  release:
+    name: Create GitHub Release
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect files and checksums
+        run: |
+          mkdir -p release
+          cp artifacts/EasyLocalDrop-windows/LocalDrop.exe release/EasyLocalDrop.exe
+          cp artifacts/EasyLocalDrop-android/EasyLocalDrop-*.apk release/
+          cd release
+          sha256sum EasyLocalDrop.exe EasyLocalDrop-*.apk > SHA256SUMS.txt
+          ls -la
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: EasyLocalDrop ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release/*
+          fail_on_unmatched_files: true
