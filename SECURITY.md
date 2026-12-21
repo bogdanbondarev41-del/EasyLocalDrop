@@ -19,7 +19,7 @@ EasyLocalDrop работает только в локальной сети: ПК
 ## Сообщить об уязвимости
 
 Не публикуйте детали в открытом Issue. Создайте приватное сообщение через
-[GitHub Security Advisories](https://github.com/bogdanbondarev41-del/EasyLocalDrop/security/advisories/new)
+[GitHub Security Advisories](https://github.com/lokcal-dev/EasyLocalDrop/security/advisories/new)
 с описанием, версиями и шагами воспроизведения.
 
 Поддерживаемая версия — последняя (сейчас ПК 1.2.3, Android 1.1.4).

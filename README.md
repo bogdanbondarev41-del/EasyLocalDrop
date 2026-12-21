@@ -3,8 +3,8 @@
 **Локальная передача файлов, папок и текста между Windows‑ПК и Android‑телефоном по Wi‑Fi.**
 Без облака, аккаунтов, интернета и установки серверов — только два устройства в одной сети.
 
-[![CI](https://github.com/bogdanbondarev41-del/EasyLocalDrop/actions/workflows/ci.yml/badge.svg)](https://github.com/bogdanbondarev41-del/EasyLocalDrop/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/bogdanbondarev41-del/EasyLocalDrop?label=release&color=f2a44a)](https://github.com/bogdanbondarev41-del/EasyLocalDrop/releases/latest)
+[![CI](https://github.com/lokcal-dev/EasyLocalDrop/actions/workflows/ci.yml/badge.svg)](https://github.com/lokcal-dev/EasyLocalDrop/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/lokcal-dev/EasyLocalDrop?label=release&color=f2a44a)](https://github.com/lokcal-dev/EasyLocalDrop/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 <p align="center">
@@ -24,7 +24,7 @@
 
 ## Скачать
 
-Готовые сборки — в [GitHub Releases](https://github.com/bogdanbondarev41-del/EasyLocalDrop/releases/latest).
+Готовые сборки — в [GitHub Releases](https://github.com/lokcal-dev/EasyLocalDrop/releases/latest).
 
 | Платформа | Файл | Требования |
 |---|---|---|
@@ -160,7 +160,7 @@ docs/                    скриншоты и заметки по релизу
 
 Issues и pull request'ы приветствуются — см. [CONTRIBUTING.md](CONTRIBUTING.md). Если нашли
 уязвимость, не пишите о ней в открытый Issue: используйте
-[GitHub Security Advisories](https://github.com/bogdanbondarev41-del/EasyLocalDrop/security/advisories/new).
+[GitHub Security Advisories](https://github.com/lokcal-dev/EasyLocalDrop/security/advisories/new).
 
 ## Лицензия
 

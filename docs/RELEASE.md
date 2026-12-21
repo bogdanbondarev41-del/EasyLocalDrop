@@ -7,7 +7,7 @@
 2. Из корня проекта:
 
    ```powershell
-   git remote add origin https://github.com/bogdanbondarev41-del/EasyLocalDrop.git
+   git remote add origin https://github.com/lokcal-dev/EasyLocalDrop.git
    git push -u origin main
    ```
 
