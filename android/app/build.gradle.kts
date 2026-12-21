@@ -60,7 +60,7 @@ android {
 
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.06.00"))
-    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     // Compose BOM 2024.06.00 ships Compose UI 1.6.8, which only provides the
     // platform LocalLifecycleOwner. Lifecycle 2.8 moved it to
     // lifecycle-runtime-compose (and activity 1.9 pulls that in), so a mixed
