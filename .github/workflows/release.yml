@@ -103,5 +103,7 @@ jobs:
           # another auto-generated "Full Changelog" line every time.
           body: |
             **Full Changelog**: https://github.com/${{ github.repository }}/commits/${{ github.ref_name }}
+
+            Поддержать автора: https://pay.cloudtips.ru/p/0c17d4c1
           files: release/*
           fail_on_unmatched_files: true

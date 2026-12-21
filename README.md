@@ -6,6 +6,7 @@
 [![CI](https://github.com/lokcal-dev/EasyLocalDrop/actions/workflows/ci.yml/badge.svg)](https://github.com/lokcal-dev/EasyLocalDrop/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/lokcal-dev/EasyLocalDrop?label=release&color=f2a44a)](https://github.com/lokcal-dev/EasyLocalDrop/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Поддержать автора](https://img.shields.io/badge/%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-CloudTips-f2a44a)](https://pay.cloudtips.ru/p/0c17d4c1)
 
 <p align="center">
   <img src="docs/screenshots/windows-connect.png" width="290" alt="EasyLocalDrop на ПК: подключение телефона по QR">
@@ -155,6 +156,12 @@ docs/                    скриншоты и заметки по релизу
 - Папка хранения по умолчанию: `Документы\LocalDrop` (меняется в настройках; тексты — в `Texts`,
   временные ZIP папок — в `folder-archives`).
 - Порт по умолчанию — `17654`, UDP‑поиск в LAN — `17655`.
+
+## Поддержать автора
+
+EasyLocalDrop — бесплатный проект без рекламы, подписок и телеметрии. Если он пригодился, можно
+отблагодарить автора через [CloudTips](https://pay.cloudtips.ru/p/0c17d4c1) — принимает карты РФ и СБП.
+Спасибо!
 
 ## Участие
 
