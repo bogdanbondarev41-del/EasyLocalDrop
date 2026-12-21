@@ -99,6 +99,9 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           name: EasyLocalDrop ${{ github.ref_name }}
-          generate_release_notes: true
+          # Explicit body: reruns overwrite it with the same text instead of appending
+          # another auto-generated "Full Changelog" line every time.
+          body: |
+            **Full Changelog**: https://github.com/${{ github.repository }}/commits/${{ github.ref_name }}
           files: release/*
           fail_on_unmatched_files: true
