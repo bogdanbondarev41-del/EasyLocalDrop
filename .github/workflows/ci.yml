@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: Core tests + WPF build (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Core API tests
+        run: dotnet run --project tests/LocalDrop.Tests/LocalDrop.Tests.csproj -c Release
+
+      - name: Build WPF app
+        run: dotnet build src/LocalDrop.App/LocalDrop.App.csproj -c Release
+
+  ui-tests:
+    name: WPF UI tests (Windows, informational)
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build UI tests
+        run: dotnet build tests/LocalDrop.UiTests/LocalDrop.UiTests.csproj -c Debug
+
+      - name: Run UI tests
+        run: dotnet tests/LocalDrop.UiTests/bin/Debug/net9.0-windows/LocalDrop.UiTests.dll
+
+  android:
+    name: Android tests + release APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        working-directory: android
+        run: chmod +x gradlew
+
+      - name: JVM / Robolectric tests
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyLocalDrop-android-release
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

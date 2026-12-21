@@ -1,0 +1,54 @@
+name: Баг
+description: Что-то работает не так, как ожидалось
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за сообщение! Если есть окно диагностики, нажмите «Скопировать диагностику» и
+        вставьте текст ниже. Локальный IP перед публикацией можно заменить на `192.168.0.0`.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Где проблема?
+      options:
+        - ПК (Windows)
+        - Android-приложение
+        - Веб-клиент в браузере телефона
+        - Сборка / установка
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Версии
+      placeholder: "ПК 1.2.3, Android 1.1.4, Windows 11 24H2, Vivo V2241A / Android 16"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что делали и что получилось
+      placeholder: |
+        1. ...
+        2. ...
+        Ожидал(а): ...
+        Получил(а): ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика / логи
+      render: text
+      description: Текст из окна ошибки (кнопка «Скопировать диагностику») или фрагмент `localdrop.log`.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: ПК и телефон в одной Wi‑Fi / локальной сети, брандмауэр не блокирует EasyLocalDrop
+          required: false
+        - label: Проблема повторяется на последней версии с GitHub Releases
+          required: false
