@@ -59,7 +59,7 @@ android {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.06.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.core:core-ktx:1.13.1")
     // Compose BOM 2024.06.00 ships Compose UI 1.6.8, which only provides the
     // platform LocalLifecycleOwner. Lifecycle 2.8 moved it to
@@ -90,7 +90,7 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
-    testImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
+    testImplementation(platform("androidx.compose:compose-bom:2026.12.00"))
     testImplementation("androidx.compose.ui:ui-test-junit4")
     testImplementation("androidx.test:core:1.6.1")
     testImplementation("androidx.test.ext:junit:1.2.1")
